@@ -9,6 +9,8 @@
     "...2_agent",
     "---Models---",
     "...4_models",
+    "---MCP Servers---",
+    "...6_mcp",
     "---Voice Input---",
     "...5_voice-input"
   ]
