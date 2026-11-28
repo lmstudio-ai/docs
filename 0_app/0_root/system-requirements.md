@@ -60,4 +60,4 @@ sudo pacman -S fuse2
 sudo dnf install fuse
 ```
 
-Alternatively, use the `.deb` package instead of the AppImage — it handles dependencies automatically.
+On Ubuntu/Debian-based systems, you can alternatively use the `.deb` package instead of the AppImage — it handles dependencies automatically.
