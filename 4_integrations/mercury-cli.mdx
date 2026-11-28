@@ -6,7 +6,7 @@ index: 5
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
 
-Mercury CLI connects to LM Studio through its OpenAI-compatible `POST /v1/chat/completions` endpoint, discovers running local servers on port `1234` through `/api/v1/models` (falling back to `/api/v0/models`), and loads models at your chosen context length through `POST /api/v1/models/load`.
+Mercury CLI connects to LM Studio through its OpenAI-compatible `POST /v1/chat/completions` endpoint, discovers a running LM Studio server on port `1234` through `/api/v1/models` (falling back to `/api/v0/models`), and sets the context length when it loads a model through `POST /api/v1/models/load`.
 See: [OpenAI-compatible Chat Completions endpoint](/docs/developer/openai-compat/chat-completions) and [Mercury CLI local setup docs](https://github.com/Whq02/MercuryCLI/blob/main/docs/LOCAL-SETUP.md).
 
 ## Setup
@@ -50,10 +50,10 @@ See: [OpenAI-compatible Chat Completions endpoint](/docs/developer/openai-compat
   <Step>
     <h3>Connect Mercury CLI to LM Studio</h3>
 
-    Inside a Mercury chat, run `/localsetup` and choose **Ollama / running server**. Mercury discovers your running LM Studio server on `127.0.0.1:1234`, lets you pick a model, sizes the context window to available memory (the largest of 32k, 64k, or 128k that fits; 256k when pinned in `/config`), selects `local/<model>`, and runs a short reply check.
+    Inside a Mercury chat, run `/localsetup` and choose **Ollama / running server**. Mercury discovers your running LM Studio server on `127.0.0.1:1234`, lets you pick a model, selects `local/<model>`, and runs a short reply check. If Ollama is also running with models, `/localsetup` uses Ollama instead; pick the LM Studio model in `/model`.
 
     <Callout type="success" title="Pro Tip">
-      By default Mercury loads the LM Studio model at the computed window via `POST /api/v1/models/load`. To change or pin the window, open `/config` and select **Local model window**, or press `w` in `/model`.
+      On the first send, Mercury loads the model at its `max_context_length`, capped at 128k, through `POST /api/v1/models/load`, first unloading any instance of it that LM Studio holds at another length. To change this, open `/config` and select **Local model window** (**server default** leaves the length to LM Studio), or press `ctrl+w` on the model's row in `/model`.
     </Callout>
   </Step>
 
@@ -62,11 +62,11 @@ See: [OpenAI-compatible Chat Completions endpoint](/docs/developer/openai-compat
 
     If LM Studio runs on another host or port, or has **Require Authentication** enabled (see [Authentication](/docs/developer/core/authentication)), connect by URL inside a Mercury chat with `/llmhost`:
 
-    1. Run `/llmhost`, open **More options**, and select **A server that's already running**.
+    1. Run `/llmhost`, open **More options →**, and select **A server that’s already running**.
     2. Enter your LM Studio OpenAI-compatible base URL, such as `http://127.0.0.1:1234/v1` (Mercury appends `/v1` to a bare host and port).
     3. Pick **LM Studio** as the server dialect.
-    4. Enter your LM Studio API token if Require Authentication is enabled, or leave it blank for a keyless server.
-    5. Select a model, confirm the provider name (default `llmhost`), and run the reply check.
+    4. When Mercury asks for the server key, enter your LM Studio API token if Require Authentication is enabled, or leave it blank for a keyless server.
+    5. Select a model, confirm the provider name (default `llmhost`), and run the reply check, then switch to it with `/model compat/llmhost/<model>`.
   </Step>
 </Steps>
 
