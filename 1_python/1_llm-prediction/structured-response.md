@@ -32,7 +32,7 @@ to the given schema (for unstructured results, this field is a string field cont
 
 If you wish the model to generate JSON that satisfies a given schema,
 it is recommended to provide a class based schema definition using a library
-such as [`pydantic`](https://docs.pydantic.dev/) or [`msgspec`](https://jcristharif.com/msgspec/).
+such as [`pydantic`](https://docs.pydantic.dev/) or [`msgspec`](https://msgspec.dev/).
 
 Pydantic models natively implement the `lmstudio.ModelSchema` protocol,
 while `lmstudio.BaseModel` is a `msgspec.Struct` subclass that implements `.model_json_schema()` appropriately.

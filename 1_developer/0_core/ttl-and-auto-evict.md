@@ -14,7 +14,7 @@ index: 4
 
 ## Idle TTL
 
-**Use case**: imagine you're using an app like [Zed](https://github.com/zed-industries/zed/blob/main/crates/lmstudio/src/lmstudio.rs#L340), [Cline](https://github.com/cline/cline/blob/main/src/api/providers/lmstudio.ts), or [Continue.dev](https://docs.continue.dev/customize/model-providers/more/lmstudio) to interact with LLMs served by LM Studio. These apps leverage JIT to load models on-demand the first time you use them.
+**Use case**: imagine you're using an app like [Zed](https://github.com/zed-industries/zed/blob/main/crates/lmstudio/src/lmstudio.rs#L340), [Cline](https://docs.cline.bot/running-models-locally/lm-studio), or [Continue.dev](https://docs.continue.dev/customize/model-providers/top-level/lmstudio) to interact with LLMs served by LM Studio. These apps leverage JIT to load models on-demand the first time you use them.
 
 **Problem**: When you're not actively using a model, you might don't want it to remain loaded in memory.
 
