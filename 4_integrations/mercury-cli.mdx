@@ -1,0 +1,73 @@
+---
+title: Mercury CLI
+description: Use Mercury CLI with LM Studio
+index: 5
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+
+Mercury CLI connects to LM Studio through its OpenAI-compatible `POST /v1/chat/completions` endpoint, discovers running local servers on port `1234` through `/api/v1/models` (falling back to `/api/v0/models`), and loads models at your chosen context length through `POST /api/v1/models/load`.
+See: [OpenAI-compatible Chat Completions endpoint](/docs/developer/openai-compat/chat-completions) and [Mercury CLI local setup docs](https://github.com/Whq02/MercuryCLI/blob/main/docs/LOCAL-SETUP.md).
+
+## Setup
+
+<Steps>
+  <Step>
+    <h3>Start LM Studio's local server</h3>
+
+    Make sure LM Studio is running as a server (default port `1234`).
+
+    You can start it from the app, or from the terminal with `lms`:
+
+    ```bash
+    lms server start --port 1234
+    ```
+  </Step>
+
+  <Step>
+    <h3>Install and start Mercury CLI</h3>
+
+    Install Mercury CLI on macOS or Linux:
+
+    ```bash
+    curl -fsSL https://mercury-cli.ai/install | sh
+    ```
+
+    Or install with Homebrew (macOS and Linux x64), npm, or PowerShell 7 on Windows:
+
+    ```bash
+    brew install Whq02/mercury/mercury
+    npm install -g mercury-tech-cli
+    ```
+
+    ```powershell
+    irm https://mercury-cli.ai/install.ps1 | iex
+    ```
+
+    Then run `mercury` inside a git repository.
+  </Step>
+
+  <Step>
+    <h3>Connect Mercury CLI to LM Studio</h3>
+
+    Inside a Mercury chat, run `/localsetup` and choose **Ollama / running server**. Mercury discovers your running LM Studio server on `127.0.0.1:1234`, lets you pick a model, sizes the context window to available memory (the largest of 32k, 64k, or 128k that fits; 256k when pinned in `/config`), selects `local/<model>`, and runs a short reply check.
+
+    <Callout type="success" title="Pro Tip">
+      By default Mercury loads the LM Studio model at the computed window via `POST /api/v1/models/load`. To change or pin the window, open `/config` and select **Local model window**, or press `w` in `/model`.
+    </Callout>
+  </Step>
+
+  <Step>
+    <h3>Custom URL, remote port, or Require Authentication</h3>
+
+    If LM Studio runs on another host or port, or has **Require Authentication** enabled (see [Authentication](/docs/developer/core/authentication)), connect by URL inside a Mercury chat with `/llmhost`:
+
+    1. Run `/llmhost`, open **More options**, and select **A server that's already running**.
+    2. Enter your LM Studio OpenAI-compatible base URL, such as `http://127.0.0.1:1234/v1` (Mercury appends `/v1` to a bare host and port).
+    3. Pick **LM Studio** as the server dialect.
+    4. Enter your LM Studio API token if Require Authentication is enabled, or leave it blank for a keyless server.
+    5. Select a model, confirm the provider name (default `llmhost`), and run the reply check.
+  </Step>
+</Steps>
+
+If you're running into trouble, hop onto our [Discord](https://discord.gg/lmstudio)
