@@ -8,7 +8,7 @@ Generators are replacement for local LLMs. They act like a token source. When a 
 
 Generators are useful for implementing adapters for external models, such as using a remote LM Studio instance or other online models.
 
-If a plugin contains a generator, it will no longer show up in the plugins list. Instead, it will show up in the model dropdown and act as a model. If your plugins contains [Tools Provider](./tools-providers.md) or [Prompt Preprocessor](./prompt-preprocessors.md), they will be used when your generator is being selected.
+If a plugin contains a generator, it will no longer show up in the plugins list. Instead, it will show up in the model dropdown and act as a model. If your plugins contains [Tools Provider](../tools-provider) or [Prompt Preprocessor](../prompt-preprocessor), they will be used when your generator is being selected.
 
 ## Examples
 

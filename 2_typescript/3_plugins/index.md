@@ -26,30 +26,30 @@ lms dev
 
 Your plugin will appear in LM Studio's plugin list. Development mode automatically rebuilds and reloads your plugin when you make code changes.
 
-You only need `lms dev` during development. When the plugin is installed, LM Studio automatically runs them as needed. Learn more about distributing and installing plugins in the [Sharing Plugins](./plugins/publish-plugins) section.
+You only need `lms dev` during development. When the plugin is installed, LM Studio automatically runs them as needed. Learn more about distributing and installing plugins in the [Sharing Plugins](./publish-plugins) section.
 
 ## Next Steps
 
-- [Tools Providers](./plugins/tools-provider)
+- [Tools Providers](./tools-provider)
 
   Give models extra capabilities by creating tools they can use during generation, like accessing external APIs or performing calculations.
 
-- [Prompt Preprocessors](./plugins/prompt-preprocessor)
+- [Prompt Preprocessors](./prompt-preprocessor)
 
   Modify user input before it reaches the model - handle file uploads, inject context, or transform queries.
 
-- [Generators](./plugins/generator)
+- [Generators](./generator)
 
   Create custom text generation sources that replace the local model, perfect for online model adapters.
 
-- [Custom Configurations](./plugins/custom-configuration)
+- [Custom Configurations](./custom-configuration)
 
   Add configuration UIs so users can customize your plugin's behavior.
 
-- [Third-Party Dependencies](./plugins/dependencies)
+- [Third-Party Dependencies](./dependencies)
 
   Use npm packages to leverage existing libraries in your plugins.
 
-- [Sharing Plugins](./plugins/publish-plugins)
+- [Sharing Plugins](./publish-plugins)
 
   Package and share your plugins with the community.

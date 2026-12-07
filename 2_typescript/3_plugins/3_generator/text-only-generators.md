@@ -1,6 +1,6 @@
 ---
 title: "Text-only Generators"
-+description: "Create text-only generators for LM Studio plugins using TypeScript"
+description: "Create text-only generators for LM Studio plugins using TypeScript"
 index: 2
 ---
 
@@ -26,7 +26,7 @@ export async function generate(ctl: GeneratorController, chat: Chat) {
 
 ## Custom Configurations
 
-You can access custom configurations via `ctl.getPluginConfig` and `ctl.getGlobalPluginConfig`. See [Custom Configurations](./configurations) for more details.
+You can access custom configurations via `ctl.getPluginConfig` and `ctl.getGlobalPluginConfig`. See [Custom Configurations](../../custom-configuration) for more details.
 
 ## Handling Aborts
 
