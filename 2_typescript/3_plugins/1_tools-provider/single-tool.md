@@ -37,7 +37,7 @@ export async function toolsProvider(ctl: ToolsProviderController) {
 }
 ```
 
-The above tools provider defines a single tool called `create_file` that allows the model to create a file with a specified name and content inside the working directory. You can learn more about defining tools in [Tool Definition](../agent/tools).
+The above tools provider defines a single tool called `create_file` that allows the model to create a file with a specified name and content inside the working directory. You can learn more about defining tools in [Tool Definition](../../agent/tools).
 
 Then register the tools provider in your plugin's `index.ts`:
 

@@ -23,7 +23,7 @@ Supported types include:
 - `stringArray`: An array of string values with configurable constraints.
 - `select`: A dropdown selection field with predefined options.
 
-See the [Defining New Fields](./custom-configuration/defining-new-fields) section for more details on how to define these fields.
+See the [Defining New Fields](./defining-new-fields) section for more details on how to define these fields.
 
 ## Examples
 
