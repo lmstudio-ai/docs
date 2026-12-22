@@ -148,4 +148,40 @@ Query issues, inspect stack traces, and analyze errors from your Sentry projects
 
 ---
 
+## Roam
+
+Find meetings, read their summaries and transcripts, and search and post chat messages in your Roam virtual office.
+
+
+<div className="w-fit">
+  <a
+    style={{ background: "rgb(255,255,255)" }}
+    href="https://lmstudio.ai/install-mcp?name=roam&config=eyJ1cmwiOiJodHRwczovL2FwaS5yby5hbS9tY3AifQ=="
+  >
+    <img
+      src="https://files.lmstudio.ai/deeplink/mcp-install-light.svg"
+      alt="Add Roam MCP to LM Studio"
+      className="dark:hidden"
+    />
+    <img
+      src="https://files.lmstudio.ai/deeplink/mcp-install-dark.svg"
+      alt="Add Roam MCP to LM Studio"
+      className="hidden dark:block"
+    />
+  </a>
+</div>
+
+```json
+{
+  "mcpServers": {
+    "roam": {
+      "url": "https://api.ro.am/mcp"
+    }
+  }
+}
+```
+
+
+---
+
 Many more integrations are supported. Any MCP server that uses OAuth or standard HTTP transport can be connected to LM Studio. See [Use MCP Servers](/docs/app/mcp) for how to add custom servers manually via `mcp.json`.
