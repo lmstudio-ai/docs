@@ -1,0 +1,111 @@
+---
+title: OAra Prometheus
+description: Use OAra Prometheus with LM Studio
+index: 4
+---
+
+import { Step, Steps } from "fumadocs-ui/components/steps";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
+[OAra Prometheus](https://github.com/OAraLabs/Prometheus) is an open-source (MIT) AI agent runtime for macOS and Linux. It supports LM Studio through the `lm_studio` provider, which uses LM Studio's OpenAI-compatible API.
+
+See: [OAra Prometheus provider docs](https://github.com/OAraLabs/Prometheus/blob/main/docs/guide/providers.md#local-backends).
+
+## Setup
+
+<Steps>
+  <Step>
+    <h3>Start LM Studio's local server</h3>
+
+    Download and load a model in LM Studio, preferably one that supports tool use. Make sure LM Studio is running as a server (default port `1234`).
+
+    You can start it from the app, or from the terminal with `lms`:
+
+    ```bash
+    lms server start --port 1234
+    ```
+  </Step>
+
+  <Step>
+    <h3>Install OAra Prometheus</h3>
+
+    With Python 3.11 or later, install the package from PyPI:
+
+    ```bash
+    pip install 'oara-prometheus[full]'
+    ```
+
+    For other installation methods, see the [installation guide](https://github.com/OAraLabs/Prometheus/blob/main/docs/guide/install.md).
+  </Step>
+
+  <Step>
+    <h3>Run setup with LM Studio as model provider</h3>
+
+    ```bash
+    oara setup
+    ```
+
+    The setup wizard detects LM Studio on port `1234` and writes the configuration.
+
+    <Accordions>
+      <Accordion title="Alternative: Manual configuration">
+        List the models available from LM Studio and copy the `id` of the model you want to use. By default, LM Studio does not require authentication, so you can use:
+
+        ```bash
+        curl http://localhost:1234/v1/models
+        ```
+
+        If **Require Authentication** is enabled in **Developers Page > Server Settings**, create an API token there: click **Manage Tokens**, then **Create Token**, provide a name, and select the desired permissions. Copy the token when it is created, because it will not be shown again. See [Authentication](/docs/developer/core/authentication).
+
+        Export the token in your shell and use the authenticated request instead:
+
+        ```bash
+        export LM_API_TOKEN="your-token"
+        curl http://localhost:1234/v1/models -H "Authorization: Bearer $LM_API_TOKEN"
+        ```
+
+        Set the following fields under `model:` in `~/.prometheus/prometheus.yaml` (or `$PROMETHEUS_CONFIG_DIR/prometheus.yaml`), keeping your other settings:
+
+        ```yaml
+        model:
+          provider: "lm_studio"
+          base_url: "http://localhost:1234/v1"
+          model: "your-model-name"
+        ```
+
+        Use manual configuration if LM Studio listens on a different port or runs on another machine, changing `base_url` to that server's address.
+
+        If your LM Studio server requires authentication, add `api_key_env: "LM_API_TOKEN"` under `model:`. This value is the name of the environment variable that holds the token. If you run `oara` from the same shell, OAra Prometheus uses the `LM_API_TOKEN` you exported above:
+
+        ```yaml
+        model:
+          provider: "lm_studio"
+          base_url: "http://localhost:1234/v1"
+          model: "your-model-name"
+          api_key_env: "LM_API_TOKEN"
+        ```
+
+        To make the same token available to the background daemon, or without exporting it in every shell, add it to `~/.config/prometheus/env`, keeping any existing entries in that file. If the variable is set in both places, the environment takes precedence.
+
+        ```bash
+        # ~/.config/prometheus/env
+        LM_API_TOKEN=your-token
+        ```
+
+        If an OAra Prometheus daemon is running, restart it after changing the configuration.
+      </Accordion>
+    </Accordions>
+  </Step>
+
+  <Step>
+    <h3>Start chatting</h3>
+
+    ```bash
+    oara
+    ```
+  </Step>
+</Steps>
+
+To check the connection, run `oara doctor`.
+
+If you're running into trouble, hop onto our [Discord](https://discord.gg/lmstudio)

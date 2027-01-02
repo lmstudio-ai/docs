@@ -16,4 +16,5 @@ We provide guides below for popular tools and are constantly expanding this list
 - [Claude Code](/docs/integrations/claude-code)
 - [Codex](/docs/integrations/codex)
 - [Hermes Agent](/docs/integrations/hermes)
+- [OAra Prometheus](/docs/integrations/oara-prometheus)
 - [OpenClaw](/docs/integrations/openclaw)
